@@ -1,0 +1,185 @@
+#include<iostream>
+
+#include<vector>
+
+#include<string>
+
+using namespace std;
+
+
+
+// ---------- Itinerary Class ----------
+
+class Itinerary {
+
+private:
+
+    string date;
+
+    string activity;
+
+    string time;
+
+
+
+public:
+
+    Itinerary(string d, string a, string t)
+
+        : date(d), activity(a), time(t) {}
+
+
+
+    void displayItinerary() const {
+
+        cout << "  Date: "<<date<<"\n"
+
+             << "  Time: "<<time<<"\n"
+
+             << "  Activity: "<<activity<<"\n";
+
+    }
+
+};
+
+
+
+// ---------- Destination Class ----------
+
+class Destination {
+
+private:
+
+    string name;
+
+    string country;
+
+    string description;
+
+    vector<Itinerary> itineraries;
+
+
+
+public:
+
+    Destination(string n, string c, string d)
+
+        : name(n), country(c), description(d) {}
+
+
+
+    void addItinerary(const Itinerary &it) {
+
+        itineraries.push_back(it);
+
+    }
+
+
+
+    void displayDestination() const {
+
+        cout << "\n📍 Destination: " << name << " (" << country << ")\n";
+
+        cout << "   " << description << "\n";
+
+        cout << "   --- Itineraries ---\n";
+
+        for (const auto &it : itineraries)
+
+            it.displayItinerary();
+
+        cout << "-----------------------\n";
+
+    }
+
+
+
+    string getName() const { return name; }
+
+};
+
+
+
+// ---------- TripPlanner Class ----------
+
+class TripPlanner {
+
+private:
+
+    vector<Destination> destinations;
+
+
+
+public:
+
+    void addDestination(const Destination &dest) {
+
+        destinations.push_back(dest);
+
+    }
+
+
+
+    void displayTripPlan() const {
+
+        cout << "\n========= ✈ Your Trip Plan =========\n";
+
+        for (const auto &d : destinations)
+
+            d.displayDestination();
+
+        cout << "====================================\n";
+
+    }
+
+};
+
+
+
+// ---------- Main Function ----------
+
+int main() {
+
+    TripPlanner myTrip;
+
+
+
+    // Create destinations
+
+    Destination paris("Paris", "France", "The city of lights and romance.");
+
+    Destination tokyo("Tokyo", "Japan", "A bustling metropolis blending tradition and technology.");
+
+
+
+    // Add itineraries
+
+    paris.addItinerary(Itinerary("2025-06-12", "Visit the Eiffel Tower", "10:00 AM"));
+
+    paris.addItinerary(Itinerary("2025-06-13", "Louvre Museum Tour", "1:00 PM"));
+
+
+
+    tokyo.addItinerary(Itinerary("2025-07-01", "Explore Shibuya Crossing", "9:00 AM"));
+
+    tokyo.addItinerary(Itinerary("2025-07-02", "Visit Tokyo Skytree", "3:00 PM"));
+
+
+
+    // Add destinations to the trip
+
+    myTrip.addDestination(paris);
+
+    myTrip.addDestination(tokyo);
+
+
+
+    // Display trip plan
+
+    myTrip.displayTripPlan();
+
+
+
+    return 0;
+
+}
